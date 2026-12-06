@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   TOKENS DE DISEÑO — Agro Hexa
+   ========================================================================== */
+
+:root {
+  --verde-noche: #0f2a18;
+  --verde-campo: #1e4a26;
+  --verde-hexa: #7bc943;
+  --dorado: #e2a72e;
+  --crema: #f4f1e8;
+  --arena: #e9e4d4;
+  --whatsapp: #25d366;
+
+  /* Derivados para estados y bordes (no son colores nuevos de marca). */
+  --verde-noche-80: rgb(15 42 24 / 0.8);
+  --linea-clara: rgb(15 42 24 / 0.14);
+  --linea-oscura: rgb(244 241 232 / 0.16);
+
+  --header-h: 72px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@theme inline {
+  --color-verde-noche: var(--verde-noche);
+  --color-verde-campo: var(--verde-campo);
+  --color-verde-hexa: var(--verde-hexa);
+  --color-dorado: var(--dorado);
+  --color-crema: var(--crema);
+  --color-arena: var(--arena);
+  --color-whatsapp: var(--whatsapp);
+
+  --font-display: var(--font-archivo), "Arial Black", system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-script: var(--font-yellowtail), "Brush Script MT", cursive;
+
+  --radius-card: 18px;
+  --radius-card-lg: 20px;
+
+  --ease-expo: var(--ease-out-expo);
+  --ease-quart: var(--ease-in-out-quart);
+
+  --breakpoint-xs: 390px;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: var(--header-h);
+  }
+
+  body {
+    background: var(--crema);
+    color: var(--verde-noche);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--verde-hexa);
+    color: var(--verde-noche);
+  }
+
+  /* Foco siempre visible al navegar con teclado. */
+  :focus-visible {
+    outline: 3px solid var(--verde-hexa);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  img,
+  video,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ==========================================================================
+   LENIS (smooth scroll)
+   ========================================================================== */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   UTILIDADES DE MARCA
+   ========================================================================== */
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(5rem, 12vw, 10rem);
+}
+
+/* Botón píldora base. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.975rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s var(--ease-out-expo),
+    color 0.3s var(--ease-out-expo),
+    border-color 0.3s var(--ease-out-expo);
+}
+
+/* Subrayado que se dibuja de izquierda a derecha. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.5s var(--ease-out-expo);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Las líneas de texto con máscara para los revelados. */
+@utility mask-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* ==========================================================================
+   PRE-ESTADOS DE ANIMACIÓN
+   Con JS activo (html.js) y movimiento permitido, los elementos que entran
+   animados arrancan ocultos para evitar un "parpadeo". GSAP los muestra.
+   Sin JS o con movimiento reducido, todo queda visible.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js.ah-seen [data-hero-title],
+  html.js.ah-seen [data-hero-fade],
+  html.js [data-reveal] {
+    visibility: hidden;
+  }
+}
+
+/* El preloader solo se muestra en la primera visita de la sesión. */
+html.ah-seen [data-preloader] {
+  display: none;
+}
+
+/* Escena "De la semilla al camión": pineada solo en escritorio con movimiento.
+   En celular o con movimiento reducido se muestran las escenas apiladas. */
+.proceso-desktop {
+  display: none;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .proceso-desktop {
+    display: block;
+  }
+  .proceso-stack {
+    display: none;
+  }
+}
+
+/* Servicios: grilla apilada por defecto; lista horizontal pineada en escritorio. */
+.serv-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.serv-intro {
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 640px) {
+  .serv-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .serv-intro {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1024px) {
+  .serv-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .serv-section {
+    height: 100svh;
+  }
+  .serv-track {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    height: 100%;
+    padding-block: calc(var(--header-h) + 2rem) 3rem;
+    will-change: transform;
+  }
+  .serv-intro {
+    width: min(34vw, 520px);
+    margin: 0 3vw 0 0;
+  }
+  .serv-title {
+    font-size: min(4.2vw, 3.9rem);
+  }
+  .serv-hint {
+    display: flex;
+  }
+  .serv-card {
+    width: clamp(300px, 27vw, 420px);
+    flex-shrink: 0;
+  }
+  .serv-media {
+    aspect-ratio: auto;
+    flex: 1;
+  }
+  .serv-card:last-child {
+    margin-right: clamp(1.25rem, 4vw, 3.5rem);
+  }
+}
+
+/* Pulso del botón flotante de WhatsApp: un anillo cada 6 segundos. */
+@keyframes wa-pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  20%, 100% { transform: scale(1.7); opacity: 0; }
+}
+.wa-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--whatsapp);
+  z-index: -1;
+  animation: wa-pulse 6s var(--ease-out-expo) 2s infinite;
+}
+
+/* Indicador de scroll del hero. */
+@keyframes scroll-hint {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+.scroll-hint-line {
+  animation: scroll-hint 2.2s var(--ease-in-out-quart) infinite;
+}
+
+/* ==========================================================================
+   ESTADO "MOVIMIENTO REDUCIDO"
+   Todo el contenido queda visible de inmediato.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
